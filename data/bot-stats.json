@@ -1,0 +1,38 @@
+{
+  "btc-15m": {
+    "totalTrades": 78,
+    "wins": 38,
+    "losses": 40,
+    "winRate": 48.7,
+    "totalPnl": 1.09,
+    "monthlyTrades": 34,
+    "pastWeekTrades": 10,
+    "weeklyTrades": 2,
+    "monthlyWinRate": 58.8,
+    "pastWeekWinRate": 60,
+    "weeklyWinRate": 50,
+    "monthlyPnlPct": 22.6,
+    "pastWeekPnlPct": 27,
+    "weeklyPnlPct": 12.5,
+    "lastTradeAt": "2026-06-16T04:40:15.144Z",
+    "updatedAt": "2026-06-16T13:48:43.608Z"
+  },
+  "btc-15m-v2": {
+    "totalTrades": 24,
+    "wins": 13,
+    "losses": 11,
+    "winRate": 54.2,
+    "totalPnl": 6.66,
+    "monthlyTrades": 21,
+    "pastWeekTrades": 21,
+    "weeklyTrades": 0,
+    "monthlyWinRate": 57.1,
+    "pastWeekWinRate": 57.1,
+    "weeklyWinRate": 0,
+    "monthlyPnlPct": 29.3,
+    "pastWeekPnlPct": 29.3,
+    "weeklyPnlPct": 0,
+    "lastTradeAt": "2026-06-16T04:44:07.961Z",
+    "updatedAt": "2026-06-16T13:48:43.652Z"
+  }
+}

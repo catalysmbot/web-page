@@ -1,0 +1,11 @@
+{
+  "title": "How It Works",
+  "pages": [
+    "polymarket-bots",
+    "strategy",
+    "judge",
+    "historian",
+    "execution",
+    "agentic-loop"
+  ]
+}

@@ -1,0 +1,30 @@
+---
+title: Live Bots Overview
+description: The bots currently running on Polymarket and how to track them.
+---
+
+Catalysm runs live bots on Polymarket with transparent, on-chain wallets. Anyone can verify activity directly on the blockchain.
+
+## Active bots
+
+| Bot | Market | Status |
+| --- | ------ | ------ |
+| 15-Min BTC | BTC · 15m up/down | Live |
+| 15-Min BTC v2 | BTC · 15m up/down | Live |
+| 15-Min BTC Mispricing | BTC · 15m up/down | Coming soon |
+
+Both live bots trade the same market type but run independent parameter sets. v2 is an experimental instance used to test strategy variants in parallel. Mispricing is the next bot in the fleet.
+
+## Tracking performance
+
+Visit the [Bots page](/bots) on the main site for:
+
+- Wallet addresses (copyable)
+- Win rate and trade count
+- Performance by time period (24h, 7d, 30d, all time)
+
+Stats are synced from each bot's bet log and updated when you run `npm run sync:stats`.
+
+## On-chain verification
+
+Each bot operates from a dedicated wallet. You can inspect transactions on Polygon using the wallet address shown on the Bots page — no account required.
