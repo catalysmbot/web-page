@@ -12,9 +12,11 @@ export type BotStats = {
   pastWeekWinRate: number;
   weeklyWinRate: number;
   totalPnl: number;
+  totalPnlPct: number;
   monthlyPnlPct: number;
   weeklyPnlPct: number;
   pastWeekPnlPct: number;
+  firstTradeAt: string | null;
   lastTradeAt: string | null;
   updatedAt: string;
 };
@@ -32,17 +34,6 @@ export type LiveBot = {
 
 const botEntries: LiveBot[] = [
   {
-    id: "btc-15m",
-    name: "15-Min BTC",
-    market: "BTC · 15m up/down",
-    description:
-      "Flagship Polymarket bot trading short-interval Bitcoin direction markets with agent-tuned parameters.",
-    status: "live",
-    repo: "catalysm/catalysm-15-min",
-    walletAddress: "0x91FF0781E017bEB98650273622c2235077a884c7",
-    stats: botStats["btc-15m"],
-  },
-  {
     id: "btc-15m-v2",
     name: "15-Min BTC v2",
     market: "BTC · 15m up/down",
@@ -58,10 +49,11 @@ const botEntries: LiveBot[] = [
     name: "15-Min BTC Mispricing",
     market: "BTC · 15m up/down",
     description:
-      "Mispricing-focused strategy that targets short-lived inefficiencies in 15-minute BTC direction markets.",
-    status: "coming-soon",
+      "Fair-value mispricing strategy — compares model probability to the book and trades intra-window when edge clears fees.",
+    status: "live",
     repo: "vibeCoding/catalysm/catalysm-15-min-mispricing",
-    walletAddress: "",
+    walletAddress: "0x24296143ABDC495c2486f7BB1C11d19f8039269a",
+    stats: botStats["btc-15m-mispricing"],
   },
 ];
 

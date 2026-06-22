@@ -97,15 +97,6 @@ export const pillars: Pillar[] = [
 
 export const bots: Bot[] = [
   {
-    id: "btc-15m",
-    name: "15-Min BTC",
-    market: "BTC · 15m up/down",
-    description:
-      "Our flagship Polymarket bot — trades short-interval Bitcoin direction markets with agent-tuned parameters.",
-    status: "live",
-    href: "/bots",
-  },
-  {
     id: "btc-15m-v2",
     name: "15-Min BTC v2",
     market: "BTC · 15m up/down",
@@ -119,8 +110,8 @@ export const bots: Bot[] = [
     name: "15-Min BTC Mispricing",
     market: "BTC · 15m up/down",
     description:
-      "Mispricing-focused strategy targeting short-lived inefficiencies in BTC direction markets.",
-    status: "coming-soon",
+      "Fair-value mispricing — trades intra-window when model probability diverges from the book.",
+    status: "live",
     href: "/bots",
   },
 ];

@@ -4,7 +4,7 @@ import {
   shortenAddress,
   type LiveBot,
 } from "@/lib/bots";
-import { statsPeriodRanges } from "@/lib/stats-periods";
+import { statsPeriodRanges, formatAllTimeRange } from "@/lib/stats-periods";
 import { CopyButton } from "@/components/copy-button";
 
 const statusLabels = {
@@ -48,6 +48,9 @@ type LiveBotCardProps = {
 export function LiveBotCard({ bot }: LiveBotCardProps) {
   const hasWallet = Boolean(bot.walletAddress);
   const isComingSoon = bot.status === "coming-soon";
+  const allTimeRange =
+    bot.stats &&
+    formatAllTimeRange(bot.stats.firstTradeAt, bot.stats.lastTradeAt);
 
   return (
     <article className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
@@ -79,13 +82,21 @@ export function LiveBotCard({ bot }: LiveBotCardProps) {
         </div>
       ) : bot.stats ? (
         <>
-          <div className="grid gap-px bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-px bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-4">
+            <StatCell label="All-time trades" period={allTimeRange ?? undefined} value={String(bot.stats.totalTrades)} />
             <StatCell label="Monthly trades" period={statsPeriodRanges.monthly} value={String(bot.stats.monthlyTrades)} />
             <StatCell label="Past week trades" period={statsPeriodRanges.pastWeek} value={String(bot.stats.pastWeekTrades)} />
             <StatCell label="Current week trades" period={statsPeriodRanges.weekly} value={String(bot.stats.weeklyTrades)} />
+            <StatCell label="All-time win rate" period={allTimeRange ?? undefined} value={`${bot.stats.winRate}%`} />
             <StatCell label="Monthly win rate" period={statsPeriodRanges.monthly} value={`${bot.stats.monthlyWinRate}%`} />
             <StatCell label="Past week win rate" period={statsPeriodRanges.pastWeek} value={`${bot.stats.pastWeekWinRate}%`} />
             <StatCell label="Current week win rate" period={statsPeriodRanges.weekly} value={`${bot.stats.weeklyWinRate}%`} />
+            <StatCell
+              label="All-time PnL"
+              period={allTimeRange ?? undefined}
+              value={formatPnlPct(bot.stats.totalPnlPct)}
+              valueClass={pnlColorClass(bot.stats.totalPnlPct)}
+            />
             <StatCell
               label="Monthly PnL"
               period={statsPeriodRanges.monthly}
